@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معالم مصر التاريخية</title>
+  <link rel="icon" href="assets/images/flag.png" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/media1.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <link rel="stylesheet" href="https://unpkg.com/ionicons@7.1.0/dist/css/ionicons.min.css">
+</head>
+<body id="top">
+<div id="preloader">
+  <div class="spinner-container">
+    <img src="assets/images/flag.png" alt="شعار المشروع" class="preloader-logo">
+    <h2 class="preloader-text" style="text-align: center;">مرحبا بكم <br>لنتعرف على معالم مصر</h2>
+    <div class="spinner"></div>
+  </div>
+</div>
+  <header class="header" data-header>
+
+    <div class="overlay" data-overlay></div>
+
+    <div class="header-top">
+      <div class="container">
+
+        <a href="tel:+20 112 241 3177" class="helpline-box">
+
+          <div class="icon-box">
+            <ion-icon name="call-outline"></ion-icon>
+          </div>
+
+          <div class="wrapper">
+            <p class="helpline-title">للاستفسارات الإضافية  :</p>
+
+            <p class="helpline-number">+20 112 241 3177</p>
+          </div>
+
+        </a>
+
+        <a href="#" class="logo">
+          <img src="assets/images/flag.png" alt="Tourly logo" width="60px" height="60px" style="border-radius: 100%;">
+        </a>
+
+        <div class="header-btn-group">
+
+          <!-- 🔍 Search -->
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="ابحث..." autocomplete="off">
+  <div id="suggestions"></div>
+</div>
+
+<!-- 🌐 Language -->
+<button id="langToggle">EN</button>
+
+<!-- 👤 User -->
+<div class="user-box">
+  <span id="usernameDisplay">ضيف</span>
+  <button onclick="login()">دخول</button>
+  <button onclick="logout()">خروج</button>
+</div><script>
+// 👤 Login
+function login() {
+  let name = prompt("ادخل اسمك");
+  
+  if (name) {
+    localStorage.setItem("user", name);
+    document.getElementById("usernameDisplay").textContent = name;
+
+    showWelcome(name);
+  }
+}
+
+function showWelcome(name) {
+  let box = document.getElementById("welcomeBox");
+
+  box.textContent = "👋 أهلاً بيك يا " + name + " في موقع معالم مصر";
+  box.style.display = "block";
+
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 3000);
+}
+
+// 🚪 Logout
+function logout() {
+  localStorage.removeItem("user");
+  document.getElementById("usernameDisplay").textContent = "ضيف";
+}
+
+// تحميل الاسم
+window.onload = function () {
+  let user = localStorage.getItem("user");
+  if (user) {
+    document.getElementById("usernameDisplay").textContent = user;
+  }
+};
+
+// 🌐 Fake Language Toggle
+let isEnglish = false;
+
+document.getElementById("langToggle").onclick = function () {
+  document.querySelectorAll("[data-lang-ar]").forEach(el => {
+    el.textContent = isEnglish
+      ? el.getAttribute("data-lang-ar")
+      : el.getAttribute("data-lang-en");
+  });
+
+  isEnglish = !isEnglish;
+  this.textContent = isEnglish ? "AR" : "EN";
+};
+
+// 🔍 Autocomplete Search
+const input = document.getElementById("searchInput");
+const box = document.getElementById("suggestions");
+
+let words = [];
+
+document.querySelectorAll("h1, h2, h3, p, a").forEach(el => {
+  let text = el.textContent.trim();
+  if (text.length > 3) words.push(text);
+});
+
+input.addEventListener("input", function () {
+  let val = this.value.toLowerCase();
+  box.innerHTML = "";
+
+  if (!val) return;
+
+  let results = words.filter(w => w.toLowerCase().includes(val)).slice(0, 5);
+
+  results.forEach(r => {
+    let div = document.createElement("div");
+    div.textContent = r;
+
+    div.onclick = () => {
+      input.value = r;
+      box.innerHTML = "";
+      highlight(r);
+    };
+
+    box.appendChild(div);
+  });
+});
+
+// Highlight
+function highlight(text) {
+  document.querySelectorAll("*").forEach(el => {
+    if (el.children.length === 0) {
+      el.style.background = el.textContent.includes(text)
+        ? "yellow"
+        : "";
+    }
+  });
+}
+</script>
+
+
+          <button class="nav-open-btn" aria-label="Open Menu" data-nav-open-btn>
+            <ion-icon name="menu-outline"></ion-icon>
+          </button>
+          <button id="darkModeToggle">🌙</button>
+<div class="heart-wrapper">
+  <button id="heart-btn" data-tooltip="ادعمني هنا">❤️</button>
+  <span id="heart-count">0</span>
+</div>
+
+<audio id="heart-sound" src="assets/sounds/click.mp3"></audio>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="header-bottom">
+      <div class="container">
+
+        <ul class="social-list">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-youtube"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+        <nav class="navbar" data-navbar>
+
+          <div class="navbar-top">
+
+            <a href="#" class="logo">
+              <img src="assets/images/flag.png" alt="Tourly logo">
+            </a>
+
+            <button class="nav-close-btn" aria-label="Close Menu" data-nav-close-btn>
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+          </div>
+
+          <ul class="navbar-list">
+
+            <li>
+              <a href="#home" class="navbar-link" data-nav-link>الرئيسية</a>
+            </li>
+
+            <li>
+              <a href="#destination" class="navbar-link" data-nav-link>وجهة شعبية</a>
+            </li>
+            
+            <li>
+              <a href="#VIDEO" class="navbar-link" data-nav-link>جولة بصرية</a>
+            </li>
+
+            <li>
+              <a href="#package" class="navbar-link" data-nav-link>مسندات</a>
+            </li>
+
+            <li>
+              <a href="#gallery" class="navbar-link" data-nav-link>معرض الصور</a>
+            </li>
+            <li>
+              <a href="#Articles" class="navbar-link" data-nav-link>مقالات</a>
+            </li>
+            <li>
+              <a href="#Trips" class="navbar-link" data-nav-link>رحلات</a>
+            </li>
+            <li>
+              <a href="#News" class="navbar-link" data-nav-link>اخبار</a>
+            </li>
+            <li>
+              <a href="#MapSection" class="navbar-link" data-nav-link>خريطة</a>
+            </li>
+
+            <li>
+              <a href="#contact" class="navbar-link" data-nav-link>تواصل معنا</a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+        <button class="btn btn-primary">مصر هي أمي</button>
+
+      </div>
+    </div>
+
+  </header>
+  <div id="welcomeBox" class="welcome-box"></div>
+  <main>
+    <article>
+      <section class="hero" id="home">
+        <div class="container">
+
+          <h2 class="h1 hero-title">معالم مصر التاريخية</h2>
+
+          <p class="hero-text">
+             مصر مهد الحضارة وملتقى التاريخ استكشف أرض الفراعنة حيث تقف الأهرامات شاهدة على عظمة الأجداد
+            <br>
+             وتنبض القاهرة والإسكندرية بروح التاريخ رحلة عبر الزمن من أقدم الحضارات إلى أحدث المتاحف
+            <br>
+             اكتشف عجائب التاريخ المصري العريق
+          </p>
+
+          <div class="btn-group">
+            <button class="btn btn-primary">أقرأ المزيد</button>
+
+            <button class="btn btn-secondary">شاركنا رأيك</button>
+          </div>
+
+        </div>
+      </section>
+      <section class="popular" id="destination">
+        <div class="container">
+
+          <p class="section-subtitle">معالم مصرية عريقة</p>
+
+          <h2 class="h2 section-title">وجهة شعبية</h2>
+
+          <p class="section-text">
+          تعد مصر متحفاً مفتوحاً يجمع بين عبق التاريخ وسحر الطبيعة، حيث تضم معالم خالدة
+          </p>
+
+          <ul class="popular-list">
+
+            <li>
+              <div class="popular-card">
+
+                <figure class="card-img">
+                  <img src="assets/images/معالم/تمثال ابو الهول.jpg" alt="San miguel, italy" loading="lazy">
+                </figure>
+
+                <div class="card-content">
+
+                  <div class="card-rating">
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                  </div>
+
+                  <p class="card-subtitle">
+                    <a href="#">مصر</a>
+                  </p>
+
+                  <h3 class="h3 card-title">
+                    <a href="#">تمثال ابو الهول</a>
+                  </h3>
+
+                  <p class="card-text">
+                    وهو كائن أسطوري يجمع بين جسد الأسد ورأس الإنسان ويقف كحارس خالد لهضبة الأهرامات منذ عهد الملك خفرع
+                  </p>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="popular-card">
+
+                <figure class="card-img">
+                  <img src="assets/images/معالم/واحة سيوة.jpg" alt="Burj khalifa, dubai" loading="lazy">
+                </figure>
+
+                <div class="card-content">
+
+                  <div class="card-rating">
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                  </div>
+
+                  <p class="card-subtitle">
+                    <a href="#">مصر</a>
+                  </p>
+
+                  <h3 class="h3 card-title">
+                    <a href="#">واحة سيوة</a>
+                  </h3>
+
+                  <p class="card-text">
+                    تشتهر بكونها محمية طبيعية فريدة تجمع بين عبق التاريخ الأمازيغي وسحر الطبيعة البكر من بحيرات ملح وعيون كبريتية
+                  </p>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="popular-card">
+
+                <figure class="card-img">
+                  <img src="assets/images/معالم/الجامع الأزهر الشريف.jpg" alt="Kyoto temple, japan" loading="lazy">
+                </figure>
+
+                <div class="card-content">
+
+                  <div class="card-rating">
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                    <ion-icon name="star"></ion-icon>
+                  </div>
+
+                  <p class="card-subtitle">
+                    <a href="#">مصر</a>
+                  </p>
+
+                  <h3 class="h3 card-title">
+                    <a href="#">الجامع الأزهر الشريف</a>
+                  </h3>
+
+                  <p class="card-text">
+                    أُنشئ عام 972م في القاهرة منارة شامخة للوسطية والاعتدال، وأقدم أثر فاطمي قائم بمصر
+                  </p>
+
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+          <button class="btn btn-primary">المزيد من الوجهات</button>
+
+        </div>
+        <section class="video-section" id="VIDEO">
+    <div class="container">
+        <h2 class="video-title">جولة بصرية في معالم مصر</h2>
+        <p class="video-subtitle">استمتع بمشاهدة عظمة الحضارة المصرية من خلال هذا العرض المرئي</p>
+        <p class="video-subtitle" ></p><a href="https://www.youtube.com/@beautifuldestinationsyoutube" target="_blank" 
+    style="display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--united-nations-blue);
+    color: var(--white);
+    border: 2px solid var(--black-coral);
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;">Beautiful Destinations</a>
+    حقوق الفيديو محفوظة لدى قناة 
+</p>
+
+        <div class="custom-video-player" id="videoContainer"
+        >
+            <video id="egyptVideo" poster="assets/images/poster.jpg">
+                <source src="assets/files/egyptlandmarks.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+
+            <!-- لوحة التحكم المخصصة (أوفلاين) -->
+            <div class="custom-controls">
+                <button id="playBtn" class="ctrl-btn">▶</button>
+                <input type="range" id="seekSlider" class="seek-bar" value="0">
+                <span id="timeText" class="time-display">00:00</span>
+                <button id="muteBtn" class="ctrl-btn">🔊</button>
+                <button id="fsBtn" class="ctrl-btn">⛶</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+      <section class="package" id="package">
+        <div class="container">
+
+          <p class="section-subtitle">PdF & WoRd</p>
+
+          <h2 class="h2 section-title">أقرأ عن معالم مصر</h2>
+
+          <p class="section-text">
+            ستكشف كنوز مصر المعمارية والتاريخية من خلال تقاريرنا الحصرية
+            <br>
+            يمكنك الآن تصفح الدليل الكامل مباشرة من موقعنا
+            <br>
+             أو الاحتفاظ بنسختك الخاصة بضغطة زر واحدة
+          </p>
+
+         <div class="pdf-container">
+        <embed src="assets/files/egyptlandmarks.pdf" type="application/pdf" width="100%" height="600px" />
+    </div>
+
+    <!-- أزرار التحميل -->
+    <div class="download-section">
+        <a href="assets/files/egyptlandmarks.pdf" download class="btn-main">
+             تحميل PDF 
+        </a>
+        
+        <a href="assets/files/egyptlandmarks.docx" download class="btn-outline">
+             تحميل Word
+        </a>
+    </div>
+      </section>
+      <section class="gallery" id="gallery">
+        <div class="container">
+
+          <p class="section-subtitle">معرض الصور</p>
+
+          <h2 class="h2 section-title">صور من انحاء مصر</h2>
+
+          <p class="section-text">
+           رحلة بصرية تأخذك عبر الزمن لتكتشف سحر الحضارة المصرية العريقة وتفاصيلها المذهلة التي لا تُنسى
+<br>
+استمتع بمشاهدة معرضنا الحصري الذي يوثق أجمل المعالم السياحية والأثرية
+<br>
+كل صورة هنا تحكي قصة مجدٍ وتاريخٍ خالد
+<br>
+ صُممت لتكون نافذتك الخاصة على أجمل ما تملكه أرض الكنانة
+          </p>
+
+          <ul class="gallery-list">
+
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/الأقصر.jpg" alt="الاقصر">
+              </figure>
+            </li>
+
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/الاهرامات.jpg" alt="الاهرامات">
+              </figure>
+            </li>
+
+           <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/الجامع الأزهر الشريف.jpg" alt="الجامع الازهر الشريف">
+              </figure>
+            </li>
+
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/الفلوكة ونيل أسوان.jpg" alt="الفلوكة ونيل اسوان">
+              </figure>
+            </li>
+
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/الميناء الشرقي وقوارب الصيد (الإسكندرية.jpg" alt="الميناء الشرقي للاسكنرية وقوارب الصيد">
+              </figure>
+            </li>
+
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/تمثال ابو الهول.jpg" alt="تمثال اابو الهول">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/تمثال الأشرعة المنطلقة (ميدان السلسلة).jpg" alt="تمثال الأشرعة المنطلقة">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/جبال شرم الشيخ وميناء اليخوت.jpg" alt="جبال شرم الشيخ">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/سوق خان الخليلي.jpg" alt="سوق خان الخليلي">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/عمود السواري (الإسكندرية).jpg" alt="عمود السواري">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/فندق سوفيتيل الجزيرة ونيل القاهرة.jpg" alt="فندق سوفيتيل الجزيرة ونيل القاهرة">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/قصر المنتزه (الإسكندرية).jpg" alt="قصر المنتزه">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/قلعة شالي (واحة سيوة).jpg" alt="قلعة شالي">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/قلعة قايتباي (الإسكندرية).jpg" alt="قلعة قايتباي">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/كوبري ستانلي (الإسكندرية).jpg" alt="كوبري ستانلي">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/مرسى مطروح.jpg" alt="مرسى مطروح">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/مسجد الرفاعي.jpg" alt="مسجد الرفاعي">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/مسجد سيدي أبي العباس المرسي.jpg" alt="مسجد سيدي أبي العباس المرسي">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/مسجد محمد علي.jpg" alt="مسجد محمد علي">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/معبد الكرنك (الأقصر).jpg" alt="معبد الكرنك">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/معبد فيلة (أسوان).jpg" alt="معبد فيلة">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/مكتبة الإسكندرية (من الداخل).jpg" alt="مكتبة الإسكندرية">
+              </figure>
+            </li>
+            
+            <li class="gallery-item">
+              <figure class="gallery-image">
+                <img src="assets/images/معالم/واحة سيوة.jpg" alt="واحة سيوة">
+              </figure>
+          </ul>
+
+        </div>
+      </section>
+    </article>
+  </main>
+<!-- سكشن المقالات -->
+<section id="Articles" class="section">
+  <h2>المقالات السياحية</h2>
+
+  <article class="article-card">
+    <h3>تطوير قاعة الخبيئة بمتحف الأقصر</h3>
+    <p>وزارة السياحة والآثار أعلنت عن الانتهاء من أعمال تطوير قاعة الخبيئة بمتحف الأقصر تمهيدًا لافتتاحها قريبًا.</p>
+    <a href="https://www.bing.com/ck/a?!&&p=1f010d8b76969575630ae2b9d5684ad332e661dca7e42b177b250df1f37fdeffJmltdHM9MTc3NjIxMTIwMA&ptn=3&ver=2&hsh=4&fclid=1fddd8c4-88e1-61bb-1ac9-cfd989e960cf&psq=%d8%aa%d8%b7%d9%88%d9%8a%d8%b1+%d9%82%d8%a7%d8%b9%d8%a9+%d8%a7%d9%84%d8%ae%d8%a8%d9%8a%d8%a6%d8%a9+%d8%a8%d9%85%d8%aa%d8%ad%d9%81+%d8%a7%d9%84%d8%a3%d9%82%d8%b5%d8%b1+%d9%88%d8%b2%d8%a7%d8%b1%d8%a9+%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%ad%d8%a9&u=a1aHR0cHM6Ly9tb3RhLmdvdi5lZy9hci_Yp9mE2KPYrtio2KfYsS0yLTEtMS_Yp9mE2KfZhtiq2YfYp9ihLdmF2YYt2KPYudmF2KfZhC3Yqti32YjZitixLdmC2KfYudipLdin2YTYrtio2YrYptipLdio2YXYqtit2YEt2KfZhNij2YLYtdixLdiq2YXZh9mK2K8t2Kct2YTYp9mB2KrYqtin2K3Zh9inLdmC2LHZitioLdinLw" target="_blank" class="article-link">المصدر: وزارة السياحة والآثار</a>
+  </article>
+
+  <article class="article-card">
+    <h3>مشروعات ترميم وتطوير المعابد</h3>
+    <p>بدء مشروعات ترميم وتطوير معابد الأقصر والكرنك بالبر الشرقي وحتشبسوت وستي الأول بالبر الغربي.</p>
+    <a href="https://www.bing.com/ck/a?!&&p=17a698b3b8a3173f5497ff4437999042b36ffc664cf1336eaf85a0e85731651fJmltdHM9MTc3NjIxMTIwMA&ptn=3&ver=2&hsh=4&fclid=1fddd8c4-88e1-61bb-1ac9-cfd989e960cf&psq=%d9%85%d8%b4%d8%b1%d9%88%d8%b9%d8%a7%d8%aa+%d8%aa%d8%b1%d9%85%d9%8a%d9%85+%d9%88%d8%aa%d8%b7%d9%88%d9%8a%d8%b1+%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%a8%d8%af++%d9%88%d8%b2%d8%a7%d8%b1%d8%a9+%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%ad%d8%a9&u=a1aHR0cHM6Ly9tb3RhLmdvdi5lZy9hci_Yp9mE2KPYrtio2KfYsS0yLTEtMS_YqNiv2KEt2YXYtNix2YjYudin2Kot2KrYsdmF2YrZhS3ZiNiq2LfZiNmK2LEt2YXYudin2KjYry3Yp9mE2KPZgti12LEt2YjYp9mE2YPYsdmG2YMt2KjYp9mE2KjYsS3Yp9mE2LTYsdmC2Yot2YjYrdiq2LTYqNiz2YjYqi3ZiNiz2KrZii3Yp9mE2KPZiNmELdio2KfZhNio2LEt2KfZhNi62LHYqNmKLdmB2Yot2KfZhNij2YLYtdixLw" target="_blank" class="article-link">المصدر: وزارة السياحة والآثار</a>
+  </article>
+
+  <article class="article-card">
+    <h3>شرطة السياحة ودورها في حماية الزوار</h3>
+    <p>قطاع شرطة السياحة والآثار مسئول عن تأمين المزارات والمواقع الأثرية والسياحية وحماية السائحين منذ وصولهم وحتى مغادرتهم.</p>
+    <a href="https://site.moi.gov.eg/tourism/Pages/home.aspx" target="_blank" class="article-link">المصدر: وزارة الداخلية المصرية</a>
+  </article>
+
+  <article class="article-card">
+    <h3>استراتيجية الترويج للمقصد السياحي المصري 2026-2027</h3>
+    <p>وزير السياحة ناقش مع الهيئة المصرية العامة للتنشيط السياحي الخطوط العريضة للاستراتيجية الترويجية الجديدة.</p>
+    <a href="https://www.bing.com/ck/a?!&&p=554da68bda8b818dd10d48915ef9ff4f45e66d5b934f28d44baf3906ce91841dJmltdHM9MTc3NjIxMTIwMA&ptn=3&ver=2&hsh=4&fclid=1fddd8c4-88e1-61bb-1ac9-cfd989e960cf&psq=%d8%a7%d8%b3%d8%aa%d8%b1%d8%a7%d8%aa%d9%8a%d8%ac%d9%8a%d8%a9+%d8%a7%d9%84%d8%aa%d8%b1%d9%88%d9%8a%d8%ac+%d9%84%d9%84%d9%85%d9%82%d8%b5%d8%af+%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%ad%d9%8a+%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a+2026-2027+++%d9%88%d8%b2%d8%a7%d8%b1%d8%a9+%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%ad%d8%a9&u=a1aHR0cHM6Ly9tb3RhLmdvdi5lZy9hci8lRDglQTclRDklODQlRDglQTMlRDglQUUlRDglQTglRDglQTclRDglQjEtMi0xLTEvJUQ5JTg4JUQ4JUIyJUQ5JThBJUQ4JUIxLSVEOCVBNyVEOSU4NCVEOCVCMyVEOSU4QSVEOCVBNyVEOCVBRCVEOCVBOS0lRDklODglRDglQTclRDklODQlRDglQTIlRDglQUIlRDglQTclRDglQjEtJUQ5JThBJUQ4JUI5JUQ5JTgyJUQ4JUFGLSVEOCVBNyVEOCVBQyVEOCVBQSVEOSU4NSVEOCVBNyVEOCVCOSVEOCVBNy0lRDklODQlRDklODUlRDklODYlRDglQTclRDklODIlRDglQjQlRDglQTktJUQ4JUE3JUQ5JTg0JUQ4JUE3JUQ4JUIzJUQ4JUFBJUQ4JUIxJUQ4JUE3JUQ4JUFBJUQ5JThBJUQ4JUFDJUQ5JThBJUQ4JUE5LSVEOCVBNyVEOSU4NCVEOCVBQSVEOCVCMSVEOSU4OCVEOSU4QSVEOCVBQyVEOSU4QSVEOCVBOS0lRDklODQlRDklODQlRDklODglRDglQjIlRDglQTclRDglQjElRDglQTktJUQ5JTg0JUQ5JTg0JUQ4JUI5JUQ4JUE3JUQ5JTg1LSVEOCVBNyVEOSU4NCVEOSU4NSVEOCVBNyVEOSU4NCVEOSU4QS0yMDI2LTIwMjcv" target="_blank" class="article-link">المصدر: وزارة السياحة والآثار</a>
+  </article>
+
+  <article class="article-card">
+    <h3>حصاد نشاط وزارة السياحة</h3>
+    <p>تقارير أسبوعية تنشرها الهيئة العامة للاستعلامات عن أنشطة وزارة السياحة والآثار مثل الفترة من 18 إلى 24 أكتوبر 2025.</p>
+    <a href="https://www.bing.com/ck/a?!&&p=02d798f8d209180d1fbdc94ef7bfcc6b0b95cd47dbbab518b12aa3e209ca7267JmltdHM9MTc3NjIxMTIwMA&ptn=3&ver=2&hsh=4&fclid=1fddd8c4-88e1-61bb-1ac9-cfd989e960cf&psq=%d8%ad%d8%b5%d8%a7%d8%af+%d9%86%d8%b4%d8%a7%d8%b7+%d9%88%d8%b2%d8%a7%d8%b1%d8%a9+%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%ad%d8%a9+++%d8%a7%d9%84%d9%87%d9%8a%d8%a6%d8%a9+%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9+%d9%84%d9%84%d8%a7%d8%b3%d8%aa%d8%b9%d9%84%d8%a7%d9%85%d8%a7%d8%aa&u=a1aHR0cHM6Ly9tZWRpYWRyLnNpcy5nb3YuZWcvaGFuZGxlLzEyMzQ1Njc4OS80Nw" target="_blank" class="article-link">المصدر: الهيئة العامة للاستعلامات</a>
+  </article>
+</section>
+
+<!-- سكشن منصات الرحلات -->
+<section id="Trips" class="section">
+  <h2>منصات الطيران والرحلات في مصر</h2>
+  <div class="trips-grid">
+    <div class="trip-card">
+      <h3>🛫 مصر للطيران (EgyptAir)</h3>
+      <p>الناقل الوطني لمصر يقدم رحلات داخلية ودولية.</p>
+      <a href="https://www.egyptair.com" target="_blank" class="trip-btn">زيارة الموقع</a>
+    </div>
+
+    <div class="trip-card">
+      <h3>✈️ Nile Air</h3>
+      <p>شركة طيران مصرية خاصة تقدم رحلات داخلية ودولية.</p>
+      <a href="https://www.nileair.com" target="_blank" class="trip-btn">زيارة الموقع</a>
+    </div>
+
+    <div class="trip-card">
+      <h3>✈️ Air Cairo</h3>
+      <p>شركة طيران مصرية منخفضة التكلفة تابعة لمصر للطيران.</p>
+      <a href="https://www.aircairo.com" target="_blank" class="trip-btn">زيارة الموقع</a>
+    </div>
+
+    <div class="trip-card">
+      <h3>🌍 Wego</h3>
+      <p>منصة عالمية للبحث عن رحلات وفنادق، تجمع أكثر من 700 موقع سفر في مكان واحد.</p>
+      <a href="https://eg.wego.com" target="_blank" class="trip-btn">زيارة الموقع</a>
+    </div>
+
+    <div class="trip-card">
+      <h3>🎟️ Tickets.eg</h3>
+      <p>موقع مصري متخصص في مقارنة أسعار الرحلات الجوية والفنادق.</p>
+      <a href="https://tickets.eg" target="_blank" class="trip-btn">زيارة الموقع</a>
+    </div>
+
+    <div class="trip-card">
+      <h3>🏖️ اجازات مصر</h3>
+      <p>منصة مصرية لحجز الفنادق والرحلات داخل وخارج مصر، تشمل الغردقة وشرم الشيخ ومرسى علم.</p>
+      <a href="https://www.egazatmisr.com" target="_blank" class="trip-btn">زيارة الموقع</a>
+    </div>
+  </div>
+</section>
+
+<!-- سكشن الأخبار الحديثة -->
+<section id="News" class="section">
+  <h2>الأخبار الحديثة</h2>
+  <input type="text" id="newsSearch" placeholder="ابحث في الأخبار..." style="padding:10px; width:100%; margin-bottom:20px;">
+
+  <div class="news-grid">
+    <div class="news-card">
+      <h3>توقعات نمو السياحة المصرية 7% في 2026</h3>
+      <p>وزير السياحة أكد أن القطاع يشهد حالة من التفاؤل الاستراتيجي مع توسعة الفنادق والمطارات.</p>
+      <a href="https://mota.gov.eg/ar/" target="_blank" class="news-link">المصدر: وزارة السياحة والآثار</a>
+    </div>
+
+    <div class="news-card">
+      <h3>توقعات وكالة فيتش: 18.6 مليون سائح</h3>
+      <p>وكالة فيتش توقعت ارتفاع الإيرادات إلى 17.8 مليار دولار وزيادة عدد السائحين في 2026.</p>
+      <a href="https://www.youm7.com" target="_blank" class="news-link">المصدر: اليوم السابع</a>
+    </div>
+
+    <div class="news-card">
+      <h3>عودة السياحة المصرية للريادة في الشرق الأوسط</h3>
+      <p>خبير سياحي أكد أن مصر ستظل الوجهة الشتوية المفضلة للسياح الأوروبيين.</p>
+      <a href="https://www.almasryalyoum.com" target="_blank" class="news-link">المصدر: المصري اليوم</a>
+    </div>
+
+    <div class="news-card">
+      <h3>افتتاح مشروعات سياحية جديدة</h3>
+      <p>وزارة السياحة أعلنت عن افتتاح مشروعات جديدة لدعم السياحة الداخلية والخارجية.</p>
+      <a href="https://mota.gov.eg/ar/" target="_blank" class="news-link">المصدر: وزارة السياحة والآثار</a>
+    </div>
+  </div>
+</section>
+<!-- سكشن الخريطة -->
+<section id="MapSection" class="section">
+  <h2 data-lang-ar="خريطة مصر" data-lang-en="Map of Egypt">خريطة مصر</h2>
+
+  <!-- مربع البحث (وهمي للتصميم فقط) -->
+  <div id="mapSearchBox" style="margin-bottom:10px; text-align:center;">
+    <input id="mapSearchInput" type="text" placeholder="ابحث في الخريطة..." class="map-search-input" data-lang-ar="ابحث في الخريطة..." data-lang-en="Search the map...">
+    <button id="mapSearchBtn" class="map-search-btn" data-lang-ar="بحث" data-lang-en="Search">بحث</button>
+  </div>
+
+  <!-- خريطة مصر باستخدام iframe -->
+  <div style="width:100%; height:500px; border-radius:15px; overflow:hidden;">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5537305.476024606!2d25.0!3d26.820553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145838f5f9f0b2a7%3A0x9f7c5d6a7c1f0a0!2sEgypt!5e0!3m2!1sen!2seg!4v1713200000000!5m2!1sen!2seg" 
+      width="100%" 
+      height="500" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+
+
+  <footer class="footer" id="contact">
+
+    <div class="footer-top">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="#" class="logo">
+            <img src="assets/images/flag.png" alt="Tourly logo" style="border-radius: 30%; width: 160px; height: 130px;">
+          </a>
+
+          <p class="footer-text">
+            انا طالب في الصف الثاني الثانوي 
+            <Br>
+           شغوف ببرمجة المواقع منذ صغري
+           <br>
+           انطلقتُ من حبي لمصر وطني وأم الدنيا
+           <br>
+           لابتكر هذا الموقع ليكون نافذة رقمية
+           <br>
+           تبرز عظمة معالمنا التاريخية للعالم
+          </p>
+
+        </div>
+
+        <div class="footer-contact">
+
+          <h4 class="contact-title">تواصل معي</h4>
+
+          <p class="contact-text">
+            لا تترددوا في الاتصال بنا والتواصل معنا! 
+          </p>
+
+          <ul>
+
+            <li class="contact-item">
+              <ion-icon name="call-outline"></ion-icon>
+
+              <a href="tel:+20 112 241 3177" class="contact-link">+20 112 241 3177</a>
+            </li>
+
+            <li class="contact-item">
+              <ion-icon name="mail-outline"></ion-icon>
+
+              <a href="mailto:eng.aban.a.m@gmail.com" class="contact-link">eng.aban.a.m@gmail.com</a>
+            </li>
+
+            <li class="contact-item">
+              <ion-icon name="location-outline"></ion-icon>
+
+              <address>Alexandria , Egypt</address>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-form">
+
+          <p class="form-text">
+            اشترك في نشرتنا الإخبارية لمزيد من التحديثات والأخبار!
+          </p>
+
+          <form action="" class="form-wrapper">
+            <input type="email" name="email" class="input-field" placeholder="أدخل بريدك الإلكتروني" required>
+
+            <button type="submit" class="btn btn-secondary">أشترك</button>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright">
+          &copy; 2026 <a href="">أبان أحمد محمد
+            &nbsp; </a>جميع الحقوق محفوظة 
+        </p>
+
+        <ul class="footer-bottom-list">
+
+          <li>
+            <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-bottom-link">المصطلح والشرط</a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-bottom-link">التعليمات</a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+
+  </footer>
+
+
+  <a href="#top" class="go-top" data-go-top>
+    <ion-icon name="chevron-up-outline"></ion-icon>
+  </a>
+
+
+  <script src="assets/js/script.js"></script>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  
+</body>
+
+</html>

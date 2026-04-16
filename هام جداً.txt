@@ -1,0 +1,105 @@
+إعداد الطالب: أبان أحمد محمد حسن 
+السن: 17 سنة
+المدرسة: العباسية الثانوية العسكرية 
+تحت إشراف: أ/ فاطمة فاروق
+العام الدراسي: الصف الثاني الثانوي
+--------------------------
+اذا هنج الفيديو وهذا بسبب انه بجودة عالية جدا
+📱💻 قائمة الأجهزة المدعومة | Supported Devices List
+
+---
+
+📌 أولاً: باللغة العربية
+
+أنا صممت الموقع ده بحيث يكون متجاوب ويشتغل بشكل كويس على كل الأجهزة، مع الحفاظ على شكل نسخة الكمبيوتر قدر الإمكان بدون ما يحصل أي خلل في التصميم.
+
+✅ الأجهزة اللي الموقع بيشتغل عليها:
+
+📱 الموبايلات:
+الموقع شغال على أغلب الموبايلات زي:
+
+* iPhone بكل إصداراته
+* Samsung Galaxy (A و S)
+* Huawei (Y و Mate)
+* Xiaomi (Redmi و Note)
+  وكمان أي موبايل Android بشكل عام
+
+📲 التابلت:
+
+* iPad
+* Samsung Tab
+* Huawei MatePad
+
+💻 اللابتوب:
+
+* لابتوبات 13 بوصة
+* 14 بوصة
+* 15.6 بوصة
+  وكمان الأجهزة اللي دقتها 1366×768 و 1920×1080
+
+🖥️ شاشات الكمبيوتر:
+
+* Full HD
+* 2K
+* 4K
+
+📐 النظام اللي استخدمته في الاستجابة (Responsive):
+
+* موبايل: أقل من 580px
+* موبايل كبير: من 580px
+* تابلت: من 768px
+* لابتوب: من 992px
+* شاشات كبيرة: من 1200px
+
+✔ حاولت أخلي التصميم ثابت قدر الإمكان على كل الأجهزة، بحيث المستخدم يحس إنه بيشوف نفس نسخة الكمبيوتر.
+
+---
+
+📌 Second: In English
+
+I designed this website to be fully responsive and work smoothly on all devices, while keeping the desktop layout as much as possible.
+
+✅ Supported devices:
+
+📱 Mobile phones:
+The website works on most smartphones such as:
+
+* All iPhone versions
+* Samsung Galaxy (A & S series)
+* Huawei (Y & Mate series)
+* Xiaomi (Redmi & Note)
+  And generally all Android devices
+
+📲 Tablets:
+
+* iPad
+* Samsung Galaxy Tab
+* Huawei MatePad
+
+💻 Laptops:
+
+* 13-inch laptops
+* 14-inch laptops
+* 15.6-inch laptops
+  Also devices with resolutions 1366×768 and 1920×1080
+
+🖥️ Desktop screens:
+
+* Full HD
+* 2K
+* 4K
+
+📐 Responsive system used:
+
+* Mobile: up to 580px
+* Large Mobile: 580px+
+* Tablet: 768px+
+* Laptop: 992px+
+* Desktop: 1200px+
+
+✔ I tried to keep the design consistent across all devices so it feels like the desktop version.
+
+---
+
+👨‍💻 Developed by:
+Aban ahmed mohamed
